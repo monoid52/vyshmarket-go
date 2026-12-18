@@ -1,0 +1,82 @@
+name: vyshmarket
+
+x-app: &app
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 80m
+  networks: [backend]
+  logging:
+    options: {max-size: "5m", max-file: "2"}
+
+x-service: &service
+  <<: *app
+  depends_on:
+    postgres: {condition: service_healthy}
+    nats: {condition: service_started}
+
+x-env: &env
+  PGHOST: postgres
+  NATS_URL: nats://nats:4222
+  GOMEMLIMIT: 55MiB
+
+services:
+  gateway:
+    <<: *app
+    build: {context: ., target: gateway}
+    depends_on: [orders, payments]
+    environment:
+      GOMEMLIMIT: 55MiB
+      PUBLIC_DEMO: ${PUBLIC_DEMO:-0}
+    networks: [edge, backend]
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${PORT:-8080}:8080"
+  orders:
+    <<: *service
+    build: {context: ., target: orders}
+    environment:
+      <<: *env
+      PGDATABASE: orders
+      PGUSER: orders
+      PGPASSWORD: ${ORDERS_PASSWORD:-local-orders}
+  payments:
+    <<: *service
+    build: {context: ., target: payments}
+    environment:
+      <<: *env
+      PGDATABASE: payments
+      PGUSER: payments
+      PGPASSWORD: ${PAYMENTS_PASSWORD:-local-payments}
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    networks: [backend]
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=40"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-postgres}
+      ORDERS_PASSWORD: ${ORDERS_PASSWORD:-local-orders}
+      PAYMENTS_PASSWORD: ${PAYMENTS_PASSWORD:-local-payments}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./deploy/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  nats:
+    image: nats:2.12-alpine
+    restart: unless-stopped
+    networks: [backend]
+    command: ["-js", "-sd", "/data"]
+    volumes: [jetstream:/data]
+    environment: {GOMEMLIMIT: 64MiB}
+
+networks:
+  edge:
+  backend:
+    internal: true
+volumes:
+  db:
+  jetstream:

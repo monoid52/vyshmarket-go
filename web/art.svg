@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <path id="spark" d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11" stroke="none"/>
+  <g id="stars">
+    <use href="#spark" x="38" y="45" fill="#fff"/>
+    <use href="#spark" x="153" y="84" fill="#fff"/>
+    <use href="#spark" transform="translate(145 31) scale(.6)" fill="#e58938"/>
+    <circle cx="49" cy="93" r="2.5" fill="#fff"/>
+    <circle cx="160" cy="47" r="2" fill="#15584e"/>
+    <ellipse cx="96" cy="119" rx="45" ry="5" fill="#163e37" opacity=".12"/>
+  </g>
+  <symbol id="gifts" viewBox="0 0 300 216">
+    <g fill="#fff3d2">
+      <use href="#spark" x="29" y="112"/><use href="#spark" x="183" y="19"/>
+      <use href="#spark" x="267" y="97"/><use href="#spark" x="83" y="25"/>
+      <circle cx="62" cy="91" r="3"/><circle cx="122" cy="18" r="2"/>
+      <circle cx="227" cy="41" r="3"/><circle cx="254" cy="179" r="3"/>
+      <circle cx="33" cy="58" r="2"/><circle cx="24" cy="164" r="2"/>
+    </g>
+    <ellipse cx="147" cy="195" rx="111" ry="8" fill="#073b34"/>
+    <g fill="none" stroke-width="17" transform="rotate(23 190 105)">
+      <path d="M185 152V50a22 22 0 1 1 44 0v9" stroke="#fff7df" stroke-linecap="round"/>
+      <path d="M185 152V50a22 22 0 1 1 44 0v9" stroke="#ee5942" stroke-dasharray="11 11"/>
+    </g>
+    <g transform="rotate(-9 125 134)" stroke="#103e35" stroke-linejoin="round" stroke-width="3">
+      <path d="M119 80C74 69 71 34 93 38Q119 40 119 80C129 32 178 28 160 55Q151 71 119 80" fill="#f6694e"/>
+      <path d="M119 78Q102 48 91 48M125 76L150 51" fill="none"/>
+      <rect x="56" y="91" width="128" height="96" rx="4" fill="#ffbc45"/>
+      <path d="M57 103H183V115H57Z" fill="#e4992c" stroke="none"/>
+      <rect x="48" y="76" width="144" height="29" rx="4" fill="#ffdc77"/>
+      <path d="M105 76H133V187H105Z" fill="#f9694e"/>
+      <g fill="#fff1b6">
+        <use href="#spark" x="79" y="135"/><use href="#spark" x="164" y="125"/>
+        <use href="#spark" x="91" y="166"/>
+      </g>
+    </g>
+    <g transform="rotate(10 202 154)" stroke="#103e35" stroke-width="3" stroke-linejoin="round">
+      <path d="M197 124Q139 107 171 94Q189 92 197 124C214 73 262 115 197 124Z" fill="#ffda7b"/>
+      <rect x="148" y="132" width="98" height="62" rx="4" fill="#ee5a42"/>
+      <rect x="142" y="121" width="110" height="20" rx="4" fill="#ff816b"/>
+      <path d="M186 121H207V194H186Z" fill="#ffda7b"/>
+      <path d="M156 156H177M217 181H237" stroke="#ffeeda" stroke-dasharray="4 5"/>
+    </g>
+    <path d="M47 133L53 147L70 148L57 160L60 176L46 168L31 175L34 159L23 147L40 146Z" fill="#ffda7b" stroke="#103e35" stroke-width="2"/>
+  </symbol>
+  <symbol id="mug" viewBox="0 0 190 140">
+    <use href="#stars"/>
+    <g transform="rotate(-8 94 72)" stroke="#432d27" stroke-width="3" stroke-linejoin="round">
+      <path d="M114 52C160 42 156 98 112 92L114 80C139 83 142 60 114 65Z" fill="#ee5944"/>
+      <path d="M54 44H123L120 97Q117 114 90 115Q60 114 58 97Z" fill="#ff674c"/>
+      <ellipse cx="88.5" cy="44" rx="34.5" ry="9" fill="#fff5df"/>
+      <ellipse cx="89" cy="46" rx="27" ry="5" fill="#793e2b" stroke="none"/>
+      <path d="M65 61L67 93M78 28Q67 22 77 13M94 27Q85 21 95 11" stroke="#fff5df" fill="none" stroke-linecap="round"/>
+      <text x="92" y="76" font-family="sans-serif" font-weight="900" font-size="10" text-anchor="middle" stroke="none" fill="#fff5df">Я СДАЛ<tspan x="92" dy="18" font-size="18">КПО</tspan></text>
+    </g>
+  </symbol>
+  <symbol id="hotfix" viewBox="0 0 190 140">
+    <use href="#stars"/>
+    <g transform="rotate(12 96 65)" stroke="#153931" stroke-width="3" stroke-linejoin="round">
+      <rect x="73" y="17" width="43" height="28" rx="7" fill="#fff4d5"/>
+      <path d="M82 19V34M90 19V34M98 19V34M106 19V34" stroke="#d9be8b"/>
+      <rect x="68" y="34" width="53" height="84" rx="13" fill="#12806c"/>
+      <path d="M69 48H120M69 105H120"/>
+      <path d="M78 54V94" stroke="#69c8a8" stroke-linecap="round"/>
+      <path d="M102 54L82 79H94L89 99L110 71H98Z" fill="#ffd362" stroke-width="2"/>
+    </g>
+  </symbol>
+  <symbol id="book" viewBox="0 0 190 140">
+    <use href="#stars"/>
+    <g transform="rotate(-12 94 73)" stroke="#263b3b" stroke-width="3" stroke-linejoin="round">
+      <path d="M66 22H131V115H66Q56 115 56 105V32Q56 22 66 22Z" fill="#f08d37"/>
+      <path d="M66 101H131V115H66C53 115 53 101 66 101Z" fill="#fff7df"/>
+      <path d="M70 22V101M77 108H113" stroke-width="2"/>
+      <path d="M104 108V125L110 120L116 125V108" fill="#de5344" stroke-width="2"/>
+      <text x="100" y="48" font-family="Georgia,serif" font-weight="bold" font-size="18" text-anchor="middle" stroke="none" fill="#263b3b">Inbox</text>
+      <path d="M83 59H116V82H83Z" fill="#fff7df"/>
+      <path d="M83 59L100 73L116 59" fill="none"/>
+    </g>
+  </symbol>
+  <symbol id="medal" viewBox="0 0 190 140">
+    <use href="#stars"/>
+    <g transform="rotate(9 95 65)" stroke="#503620" stroke-width="3" stroke-linejoin="round">
+      <path d="M71 67L58 120L77 112L85 124L96 73L107 124L118 110L134 117L120 67Z" fill="#e8503a"/>
+      <path d="M70 104L81 73M121 103L111 73" stroke="#ffb492"/>
+      <path d="M95 12L105 20L119 19L124 31L137 38L134 51L139 64L128 73L125 86L110 88L98 98L86 91L72 92L66 79L54 73L57 57L52 45L63 36L67 22L81 21Z" fill="#f2ae2d"/>
+      <circle cx="95" cy="55" r="32" fill="#ffdc72" stroke-width="2"/>
+      <text x="95" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="52" font-weight="bold" stroke="none" fill="#503620">5</text>
+    </g>
+  </symbol>
+  <symbol id="calendar" viewBox="0 0 190 140">
+    <use href="#stars"/>
+    <g transform="rotate(8 95 69)" stroke="#3a3242" stroke-width="3" stroke-linejoin="round">
+      <rect x="54" y="32" width="86" height="84" rx="6" fill="#9984c8"/>
+      <rect x="50" y="26" width="86" height="84" rx="6" fill="#fff8e7"/>
+      <path d="M50 54V32Q50 26 56 26H130Q136 26 136 32V54Z" fill="#ef624e"/>
+      <path d="M65 17V35M121 17V35" stroke-linecap="round" stroke-width="6"/>
+      <text x="93" y="46" text-anchor="middle" font-size="12" font-weight="bold" font-family="sans-serif" stroke="none" fill="white">ЯНВАРЬ</text>
+      <text x="93" y="96" text-anchor="middle" font-size="42" font-weight="bold" font-family="Georgia,serif" stroke="none" fill="#3a3242">15</text>
+      <ellipse cx="93" cy="82" rx="33" ry="19" transform="rotate(-18 93 82)" fill="none" stroke="#ef624e" stroke-width="2.5"/>
+    </g>
+  </symbol>
+</svg>

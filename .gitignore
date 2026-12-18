@@ -1,0 +1,7 @@
+.env
+/.cocoindex_code/
+*.pdf
+*.test
+*.out
+.DS_Store
+__pycache__/

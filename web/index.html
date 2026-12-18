@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ВышМаркет — зимняя витрина</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/market.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/">
+        <img src="/icon.svg" alt="" width="38" height="40">
+        ВышМаркет
+      </a>
+      <nav>
+        <a href="#catalog">Витрина</a>
+        <a href="#history">Мои заказы</a>
+        <a href="/swagger/" target="_blank" rel="noopener">Swagger ↗</a>
+      </nav>
+      <form id="identity">
+        <label for="user">ID</label>
+        <input id="user" name="user" required pattern="[a-zA-Z0-9._\-]{1,64}" maxlength="64"
+               title="Латинские буквы, цифры, дефис, точка и подчёркивание" autocomplete="off" spellcheck="false">
+        <button aria-label="Сменить пользователя" title="Сменить пользователя">→</button>
+      </form>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <div class="eyebrow">✳ &nbsp; Зимняя коллекция</div>
+        <h1>Всё для сессии<span>!</span></h1>
+        <p>Откройте счёт, пополните баланс и выберите подарок. Оплата пройдёт автоматически.</p>
+      </div>
+      <svg class="gifts" viewBox="0 0 300 216" aria-hidden="true"><use href="/art.svg#gifts"/></svg>
+      <section class="wallet" aria-label="Мой счёт">
+        <div class="eyebrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 8V6q0-2 2-2h13v4M5 8h16v12H5q-2 0-2-2V6q0 2 2 2Z"/>
+            <path d="M21 12h-5a2 2 0 0 0 0 4h5"/>
+          </svg> Мой баланс
+        </div>
+        <strong id="balance" aria-live="polite">Загрузка…</strong>
+        <button id="open" hidden>Открыть счёт</button>
+        <form id="deposit" hidden>
+          <label><input aria-label="Сумма пополнения в рублях" id="amount" required type="number" inputmode="decimal"
+                   min="0.01" max="10000000" value="1000" step="0.01"> ₽</label>
+          <button>Пополнить</button>
+        </form>
+        <button id="retry" hidden>Проверить снова</button>
+      </section>
+    </section>
+    <p id="error" role="alert" hidden></p>
+    <section id="catalog">
+      <div class="heading">
+        <h2>Витрина</h2>
+        <span>5 товаров</span>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="art pink"><svg viewBox="0 0 190 140"><use href="/art.svg#mug"/></svg></div>
+          <h3>Кружка «Я сдал КПО»</h3>
+          <div class="buy"><b>120 ₽</b><button data-amount="12000">Купить</button></div>
+        </article>
+        <article>
+          <div class="art mint"><svg viewBox="0 0 190 140"><use href="/art.svg#hotfix"/></svg></div>
+          <h3>Горячий фикс</h3>
+          <div class="buy"><b>250 ₽</b><button data-amount="25000">Купить</button></div>
+        </article>
+        <article>
+          <div class="art butter"><svg viewBox="0 0 190 140"><use href="/art.svg#book"/></svg></div>
+          <h3>Inbox для чайников</h3>
+          <div class="buy"><b>90 ₽</b><button data-amount="9000">Купить</button></div>
+        </article>
+        <article>
+          <div class="art blue"><svg viewBox="0 0 190 140"><use href="/art.svg#medal"/></svg></div>
+          <h3>Пять баллов за архитектуру</h3>
+          <div class="buy"><b>500 ₽</b><button data-amount="50000">Купить</button></div>
+        </article>
+        <article>
+          <div class="art lilac"><svg viewBox="0 0 190 140"><use href="/art.svg#calendar"/></svg></div>
+          <h3>Пересдача в январе</h3>
+          <div class="buy"><b>1 000 ₽</b><button data-amount="100000">Купить</button></div>
+        </article>
+      </div>
+    </section>
+    <section id="history">
+      <div class="heading">
+        <h2>Мои заказы</h2>
+        <button class="text" id="refresh">↻ &nbsp;Обновить</button>
+      </div>
+      <div id="orders" aria-live="polite"></div>
+      <div class="pages">
+        <button class="text" id="prev" hidden>← Новее</button>
+        <button class="text" id="next" hidden>Раньше →</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Учебное демо · Деньги условные. Для смены пользователя введите другой ID вверху и нажмите →</span>
+    <a href="https://github.com/monoid52/vyshmarket-go">GitHub ↗</a>
+  </footer>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

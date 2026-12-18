@@ -1,0 +1,227 @@
+openapi: 3.0.3
+info:
+  title: ВышМаркет
+  version: 1.0.0
+  description: |
+    Откройте счёт, пополните его и создайте заказ. Везде указывайте один и тот же X-User-ID.
+    Это учебное демо без авторизации, используйте псевдоним. Денежные значения передаются
+    в **копейках**. Оплата асинхронная — скопируйте id из ответа 202 и посмотрите заказ по ID.
+servers:
+  - url: /
+tags:
+  - name: Payments
+    description: Один счёт на пользователя
+  - name: Orders
+    description: Заказы и результат оплаты
+paths:
+  /accounts:
+    post:
+      tags: [Payments]
+      operationId: createAccount
+      summary: Открыть счёт с нулевым балансом
+      parameters:
+        - $ref: '#/components/parameters/User'
+      responses:
+        '201': {$ref: '#/components/responses/Balance'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '409':
+          description: Счёт уже открыт
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '429': {$ref: '#/components/responses/Busy'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /accounts/top-up:
+    post:
+      tags: [Payments]
+      operationId: topUp
+      summary: Пополнить счёт
+      parameters:
+        - $ref: '#/components/parameters/User'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              additionalProperties: false
+              properties:
+                amount: {$ref: '#/components/schemas/Amount'}
+            example: {amount: 100000}
+      responses:
+        '200': {$ref: '#/components/responses/Balance'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '404': {$ref: '#/components/responses/NoAccount'}
+        '409':
+          description: Превышен лимит баланса
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '429': {$ref: '#/components/responses/Busy'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /accounts/balance:
+    get:
+      tags: [Payments]
+      operationId: getBalance
+      summary: Узнать баланс
+      parameters:
+        - $ref: '#/components/parameters/User'
+      responses:
+        '200': {$ref: '#/components/responses/Balance'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '404': {$ref: '#/components/responses/NoAccount'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /orders:
+    post:
+      tags: [Orders]
+      operationId: createOrder
+      summary: Создать заказ и запустить оплату
+      parameters:
+        - $ref: '#/components/parameters/User'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, description]
+              additionalProperties: false
+              properties:
+                amount: {$ref: '#/components/schemas/Amount'}
+                description: {type: string, minLength: 1, maxLength: 200, example: Горячий фикс}
+      responses:
+        '202':
+          description: Заказ и задача оплаты сохранены. Ожидайте FINISHED или CANCELLED.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Order'}
+              example:
+                id: 2de2c9a4-b530-491d-b267-69ee93867ba9
+                user_id: student
+                amount: 25000
+                description: Горячий фикс
+                status: NEW
+                created_at: '2026-12-18T12:30:00Z'
+        '400': {$ref: '#/components/responses/Invalid'}
+        '429': {$ref: '#/components/responses/Busy'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+    get:
+      tags: [Orders]
+      operationId: listOrders
+      summary: Список своих заказов, сначала новые
+      parameters:
+        - $ref: '#/components/parameters/User'
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 200, default: 100}
+        - name: offset
+          in: query
+          schema: {type: integer, minimum: 0, default: 0}
+      responses:
+        '200':
+          description: Страница заказов
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Order'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /orders/{id}:
+    get:
+      tags: [Orders]
+      operationId: getOrder
+      summary: Посмотреть статус заказа
+      parameters:
+        - $ref: '#/components/parameters/User'
+        - name: id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: Текущий статус и причина отмены, если она есть
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Order'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '404':
+          description: Для указанного пользователя такого заказа нет
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+components:
+  parameters:
+    User:
+      name: X-User-ID
+      in: header
+      required: true
+      example: student
+      schema: {type: string, pattern: '^[a-zA-Z0-9._-]{1,64}$'}
+  schemas:
+    Amount:
+      type: integer
+      format: int64
+      minimum: 1
+      maximum: 1000000000
+      description: Сумма в копейках
+      example: 25000
+    Order:
+      type: object
+      required: [id, user_id, amount, description, status, created_at]
+      properties:
+        id: {type: string, format: uuid}
+        user_id: {type: string, example: student}
+        amount: {$ref: '#/components/schemas/Amount'}
+        description: {type: string, example: Горячий фикс}
+        status: {type: string, enum: [NEW, FINISHED, CANCELLED], example: CANCELLED}
+        reason:
+          type: string
+          description: Присутствует только у отменённых заказов
+          enum: [NO_ACCOUNT, INSUFFICIENT_FUNDS]
+          example: INSUFFICIENT_FUNDS
+        created_at: {type: string, format: date-time}
+    Account:
+      type: object
+      required: [user_id, balance]
+      properties:
+        user_id: {type: string, example: student}
+        balance:
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 1000000000000
+          description: Баланс в копейках
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: {type: string}
+  responses:
+    Balance:
+      description: Счёт и баланс
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Account'}
+    Invalid:
+      description: Ошибка в параметрах, заголовке или JSON
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    NoAccount:
+      description: Счёт не открыт
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Busy:
+      description: На публичном демо превышен лимит запросов. Повторите позже.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Unavailable:
+      description: Сервис временно недоступен. Перед повтором проверьте список заказов и баланс.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
